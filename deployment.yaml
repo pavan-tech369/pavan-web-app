@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pavan-web-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pavan-web
+  template:
+    metadata:
+      labels:
+        app: pavan-web
+    spec:
+      containers:
+      - name: flask-container
+        image: pavangurjar/pavan-web-app:v1
+        ports:
+        - containerPort: 5000
